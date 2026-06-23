@@ -1,0 +1,13 @@
+name: 5 Minute Website Ping
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'  # প্রতি ৫ মিনিট পরপর চলবে
+  workflow_dispatch:       # আপনি চাইলে নিজেও যেকোনো সময় 'Run' করতে পারবেন
+
+jobs:
+  hit-url:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Open the Link
+        run: curl -s http://103.105.86.74/system/cron.php
